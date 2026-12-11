@@ -24,6 +24,9 @@ def save_baseline(directory):
     print("Baseline saved.")
 
 def check(directory):
+    if not os.path.exists(BASELINE_FILE):
+        print(f"No {BASELINE_FILE} found. Run 'baseline' first.")
+        return
     with open(BASELINE_FILE) as f:
         old = json.load(f)
     new = scan(directory)
@@ -38,6 +41,11 @@ def check(directory):
         if path not in old:
             print(f"[NEW] {path}")
 
+
+# ENTRY POINT: validate arguments, then run the chosen mode
+if len(sys.argv) != 3 or sys.argv[1] not in ("baseline", "check"):
+    print("Usage: python File_Integrity_Monitor.py baseline|check <directory>")
+    sys.exit(1)
 
 mode, directory = sys.argv[1], sys.argv[2]
 
